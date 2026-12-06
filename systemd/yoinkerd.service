@@ -1,0 +1,17 @@
+[Unit]
+Description=Yoinker Bluetooth Audio Handoff Daemon
+Documentation=https://github.com/yoinker/yoinker
+After=dbus.socket pipewire.service wireplumber.service bluetooth.target
+Wants=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/yoinkerd
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
